@@ -1,36 +1,105 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>IA Programmation — Demo</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IA Programmation Chat</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; background:#f4f6fb; }
-    header { background:#111827; color:white; padding:12px; text-align:center; }
-    main { max-width:900px; margin:20px auto; padding:12px; }
-    #chat { border-radius:8px; background:white; padding:10px; box-shadow:0 2px 8px rgba(0,0,0,0.08); min-height:300px; }
-    .bubble { padding:8px 10px; margin:8px 0; border-radius:6px; max-width:85%; }
-    .user { background:#e6f0ff; align-self:flex-end; }
-    .ai { background:#f1f5f9; }
-    #controls { display:flex; gap:8px; margin-top:10px; }
-    input, textarea { padding:8px; border:1px solid #ddd; border-radius:6px; font-size:14px; }
-    textarea { flex:1; min-height:60px; resize:vertical; }
-    button { padding:8px 12px; background:#2563eb; color:white; border:none; border-radius:6px; cursor:pointer; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    header {
+      background-color: #2563eb;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+
+    #chat-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 15px;
+      overflow-y: auto;
+    }
+
+    .bubble {
+      padding: 10px 15px;
+      border-radius: 20px;
+      max-width: 70%;
+      margin: 5px 0;
+      word-wrap: break-word;
+    }
+
+    .user {
+      background: #007bff;
+      color: white;
+      align-self: flex-end;
+      border-bottom-right-radius: 0;
+    }
+
+    .ai {
+      background: #e5e5ea;
+      color: #000;
+      align-self: flex-start;
+      border-bottom-left-radius: 0;
+    }
+
+    #input-container {
+      display: flex;
+      padding: 10px;
+      background: #ffffff;
+      border-top: 1px solid #ccc;
+    }
+
+    #userInput {
+      flex: 1;
+      padding: 10px;
+      border-radius: 20px;
+      border: 1px solid #ccc;
+      outline: none;
+      font-size: 1em;
+    }
+
+    #sendBtn {
+      margin-left: 10px;
+      padding: 10px 20px;
+      border-radius: 20px;
+      border: none;
+      background-color: #2563eb;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    #sendBtn:hover {
+      background-color: #1e40af;
+    }
+
   </style>
 </head>
 <body>
-  <header><h1>IA spécialisée en programmation — Prototype</h1></header>
-  <main>
-    <div id="chat" style="display:flex;flex-direction:column;"></div>
 
-    <div id="controls">
-      <input id="topic" placeholder="Ex: 'génère un projet en python' ou 'explique async/await en js'">
-      <button id="send">Envoyer</button>
-    </div>
+<header>IA Programmation Chat</header>
 
-    <p style="margin-top:8px;color:#555">Option : pour réponses plus puissantes, configure une clé OpenAI dans le serveur (voir README).</p>
-  </main>
+<div id="chat-container"></div>
 
-  <script src="script.js"></script>
+<div id="input-container">
+  <input type="text" id="userInput" placeholder="Ex: 'génère un projet en Python'" />
+  <button id="sendBtn">Envoyer</button>
+</div>
+
+<script src="script.js"></script>
 </body>
 </html>
+
