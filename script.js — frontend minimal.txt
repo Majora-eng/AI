@@ -1,39 +1,49 @@
-// script.js — frontend minimal
-const chat = document.getElementById("chat");
-const sendBtn = document.getElementById("send");
-const input = document.getElementById("topic");
+const chatContainer = document.getElementById("chat-container");
+const userInput = document.getElementById("userInput");
+const sendBtn = document.getElementById("sendBtn");
 
-function appendBubble(text, cls = "ai") {
-  const d = document.createElement("div");
-  d.className = "bubble " + (cls === "user" ? "user" : "ai");
-  d.textContent = text;
-  chat.appendChild(d);
-  chat.scrollTop = chat.scrollHeight;
+function addBubble(text, cls = "ai") {
+    const bubble = document.createElement("div");
+    bubble.className = "bubble " + cls;
+    bubble.textContent = text;
+    chatContainer.appendChild(bubble);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
 }
 
-sendBtn.addEventListener("click", async () => {
-  const val = input.value.trim();
-  if (!val) return;
-  appendBubble(val, "user");
-  input.value = "";
-  appendBubble("…", "ai");
-  // call server
-  try {
-    const res = await fetch("/api/ask", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message: val })
-    });
-    const data = await res.json();
-    // retire la bulle '…'
-    chat.lastChild.remove();
-    if (data.code) {
-      appendBubble(data.answer + "\n\n" + data.code, "ai");
-    } else {
-      appendBubble(data.answer, "ai");
+function generateResponse(msg) {
+    const lower = msg.toLowerCase();
+
+    if (lower.includes("python")) {
+        return "Exemple Python :\n```python\ndef hello():\n    print('Hello world')\nhello()```";
     }
-  } catch (err) {
-    chat.lastChild.remove();
-    appendBubble("Erreur réseau : impossible de contacter le serveur.", "ai");
-  }
+    if (lower.includes("javascript") || lower.includes("js")) {
+        return "Exemple JavaScript :\n```javascript\nconsole.log('Hello world');```";
+    }
+    if (lower.includes("html")) {
+        return "Exemple HTML :\n```html\n<!DOCTYPE html>\n<html><body><h1>Hello</h1></body></html>```";
+    }
+    if (lower.includes("css")) {
+        return "Exemple CSS :\n```css\nbody { font-family: Arial; background-color: #f0f0f0; }```";
+    }
+    if (lower.includes("explique")) {
+        return "Pour expliquer un concept, donne-moi le nom précis, par exemple 'async/await en JS'.";
+    }
+
+    return "Je suis une IA spécialisée en programmation. Essaie : 'génère un projet en Python' ou 'explique async/await en JS'.";
+}
+
+function handleSend() {
+    const msg = userInput.value.trim();
+    if (!msg) return;
+
+    addBubble(msg, "user");
+    userInput.value = "";
+
+    const response = generateResponse(msg);
+    addBubble(response, "ai");
+}
+
+sendBtn.addEventListener("click", handleSend);
+userInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") handleSend();
 });
