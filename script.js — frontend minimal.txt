@@ -1,0 +1,39 @@
+// script.js — frontend minimal
+const chat = document.getElementById("chat");
+const sendBtn = document.getElementById("send");
+const input = document.getElementById("topic");
+
+function appendBubble(text, cls = "ai") {
+  const d = document.createElement("div");
+  d.className = "bubble " + (cls === "user" ? "user" : "ai");
+  d.textContent = text;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+sendBtn.addEventListener("click", async () => {
+  const val = input.value.trim();
+  if (!val) return;
+  appendBubble(val, "user");
+  input.value = "";
+  appendBubble("…", "ai");
+  // call server
+  try {
+    const res = await fetch("/api/ask", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: val })
+    });
+    const data = await res.json();
+    // retire la bulle '…'
+    chat.lastChild.remove();
+    if (data.code) {
+      appendBubble(data.answer + "\n\n" + data.code, "ai");
+    } else {
+      appendBubble(data.answer, "ai");
+    }
+  } catch (err) {
+    chat.lastChild.remove();
+    appendBubble("Erreur réseau : impossible de contacter le serveur.", "ai");
+  }
+});
